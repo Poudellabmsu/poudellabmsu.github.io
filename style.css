@@ -88,7 +88,6 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 
 /* about */
 .about{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-.about.nophoto{grid-template-columns:1fr}
 .about img{width:240px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
 .about h2{margin-bottom:.25em}.role{color:var(--soft);margin-bottom:1.4em}
 .links{display:flex;flex-wrap:wrap;gap:6px 24px;padding:0;margin:0;list-style:none}.links a{display:inline-block;padding:6px 0;font-weight:600}
