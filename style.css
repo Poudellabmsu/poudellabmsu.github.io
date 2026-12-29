@@ -4,13 +4,13 @@
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
 :root{
-  --ink:#241a33;      /* text */
-  --soft:#5b5368;     /* secondary text */
-  --petal:#5a3a8c;    /* links and buttons, from the saffron petals */
-  --petal-dark:#38215c;
-  --stigma:#b8321f;   /* small accents, from the saffron stigmas */
-  --frost:#eef1f7;    /* tinted sections */
-  --line:#d6dae5;
+  --ink:#141d38;      /* text */
+  --soft:#4d566d;     /* secondary text */
+  --link:#24489a;    /* links: a lighter MSU blue */
+  --msu-blue:#162960; /* MSU Blue (web), montana.edu/brandtoolkit */
+  --msu-gold:#f4b425;   /* MSU Gold (web): accents only, too light for text on white */
+  --frost:#eff3fa;    /* tinted sections */
+  --line:#d3dae6;
   --page:#fff;
   --head:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"Hanken Grotesk",system-ui,"Segoe UI",sans-serif;
@@ -20,9 +20,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;font:1.0625rem/1.65 var(--body);color:var(--ink);background:var(--page)}
 img{display:block;max-width:100%}
-a{color:var(--petal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--stigma);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--head);line-height:1.12;text-wrap:balance;margin:0}
 h1{font-size:clamp(2.4rem,4.7vw,3.9rem);font-weight:700;letter-spacing:-.025em}
 h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-.015em}
@@ -38,16 +38,16 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .bar nav{display:flex;gap:clamp(14px,2.2vw,30px)}
 .bar nav a{color:var(--ink);text-decoration:none;font-weight:550;padding:21px 0 18px;border-bottom:3px solid transparent}
 .bar nav a:hover{border-color:var(--line)}
-.bar nav a.on{color:var(--petal);border-color:var(--stigma)}
+.bar nav a.on{color:var(--link);border-color:var(--msu-gold)}
 .menu{display:none;font:600 1rem var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
 
 /* banners */
-.hero{background:var(--petal-dark);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(680px,84vh)}
+.hero{background:var(--msu-blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(680px,84vh)}
 .hero-text{padding:clamp(40px,5vw,72px) clamp(28px,4vw,56px) clamp(40px,5vw,72px) var(--gut);align-self:center;position:relative;z-index:1}
 .hero-text p{font-size:1.2rem;line-height:1.5;margin:1.2em 0 0;max-width:40ch}
 .hero-text h1{font-size:clamp(2.4rem,4.2vw,3.6rem)}
-.hero .btn{background:#fff;color:var(--petal-dark);border-color:#fff}.hero .btn:hover{background:var(--frost)}
-.hero .btn.line{background:transparent;color:#fff}.hero .btn.line:hover{background:#ffffff24}
+.hero .btn{background:var(--msu-gold);color:var(--msu-blue);border-color:var(--msu-gold)}.hero .btn:hover{background:#fada92;border-color:#fada92}
+.hero .btn.line{background:transparent;color:#fff;border-color:#fff}.hero .btn.line:hover{background:#ffffff24;border-color:#fff}
 .hero :focus-visible{outline-color:#fff}
 .hero-photo{position:relative}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 100%}
@@ -56,9 +56,9 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .title p{font-size:1.2rem;line-height:1.5;color:var(--soft);margin-top:.8em}
 .title p span{display:block;max-width:58ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;padding:13px 24px;border-radius:10px;background:var(--petal-dark);color:#fff;font-weight:650;text-decoration:none;border:1.5px solid var(--petal-dark)}
-.btn:hover{background:var(--petal);border-color:var(--petal)}
-.btn.line{background:transparent;color:var(--petal-dark)}.btn.line:hover{background:#fff}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;background:var(--msu-blue);color:#fff;font-weight:650;text-decoration:none;border:1.5px solid var(--msu-blue)}
+.btn:hover{background:var(--link);border-color:var(--link)}
+.btn.line{background:transparent;color:var(--msu-blue)}.btn.line:hover{background:#fff}
 
 /* sections */
 .sec{padding:clamp(48px,7vw,92px) var(--gut)}
@@ -69,7 +69,7 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,4vw,56px)}
 .gap{margin-bottom:.8em}
 .cols{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.cols li{margin:0;border-top:3px solid var(--petal);padding-top:16px}
+.cols li{margin:0;border-top:4px solid var(--msu-gold);padding-top:16px}
 .cols p{color:var(--soft);margin:.5em 0 0}.cols p a{display:block;margin-top:.6em}
 .band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 48px}.band p{margin:0}
 .headrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:1.8em}
@@ -80,7 +80,7 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .feature img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .feature:hover img{transform:scale(1.03)}
 .feature h3{font-size:1.6rem;margin-bottom:.4em}
-.feature:hover h3{color:var(--petal);text-decoration:underline;text-decoration-thickness:2px}
+.feature:hover h3{color:var(--link);text-decoration:underline;text-decoration-thickness:2px}
 
 
 /* ruled lists: topics, news, awards */
@@ -92,7 +92,7 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .story{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 28px}
 .story time{color:var(--soft);padding-top:.15em}
 .story h3 a{color:var(--ink);text-decoration-color:var(--line)}
-.story h3 a:hover{color:var(--petal);text-decoration-color:currentColor}
+.story h3 a:hover{color:var(--link);text-decoration-color:currentColor}
 .src{font-weight:600;color:var(--ink)!important}
 
 /* about */
@@ -107,7 +107,7 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .person h2{margin-bottom:.25em}.person .role{margin-bottom:1em}.person p:last-child{margin:0}
 .time{list-style:none;padding:0}
 .time li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line);margin:0}
-.time b{color:var(--petal)}
+.time b{color:var(--link)}
 
 /* research project galleries */
 .project+.project{margin-top:clamp(56px,8vw,104px)}
@@ -119,7 +119,7 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .gal a:has(img[style*=contain]){border:1px solid var(--line)}
 .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s}.gal a:hover img{opacity:.88}
 dialog.view{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh;color:#fff}
-dialog.view::backdrop{background:rgba(22,14,34,.92)}
+dialog.view::backdrop{background:rgba(10,18,42,.93)}
 dialog.view img{max-height:78vh;margin:auto;border-radius:8px}
 dialog.view p{margin:14px auto;text-align:center}
 dialog.view div{display:flex;justify-content:center;gap:10px}
@@ -131,31 +131,31 @@ dialog.view button{font:600 1rem var(--body);color:#fff;background:transparent;b
 details.topic{border-top:1px solid var(--line)}details.topic:last-of-type{border-bottom:1px solid var(--line)}
 details.topic summary{font:650 1.3rem var(--head);padding:20px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
 details.topic summary::-webkit-details-marker{display:none}
-details.topic summary:after{content:"+";color:var(--stigma);font-weight:500;font-size:1.6rem;line-height:1}
+details.topic summary:after{content:"+";color:var(--link);font-weight:500;font-size:1.6rem;line-height:1}
 details.topic[open] summary:after{content:"\2212"}
-details.topic summary:hover{color:var(--petal)}
+details.topic summary:hover{color:var(--link)}
 details.topic ul{padding-bottom:20px}
 
 /* publications */
-input[type=search]{width:100%;font:inherit;color:inherit;padding:14px 18px;border:1.5px solid #9a94ab;border-radius:10px;background:#fff}
+input[type=search]{width:100%;font:inherit;color:inherit;padding:14px 18px;border:1.5px solid #7d879e;border-radius:10px;background:#fff}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .tabs button{font:600 1rem var(--body);cursor:pointer;padding:9px 18px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
-.tabs button:hover{border-color:var(--petal)}
-.tabs button.on{background:var(--petal-dark);border-color:var(--petal-dark);color:#fff}
+.tabs button:hover{border-color:var(--link)}
+.tabs button.on{background:var(--msu-blue);border-color:var(--msu-blue);color:#fff}
 #count{color:var(--soft)}
 .yr{display:grid;grid-template-columns:130px minmax(0,1fr);border-top:1px solid var(--line);padding:28px 0}
-.yr h3{font-size:1.6rem;color:var(--petal)}
+.yr h3{font-size:1.6rem;color:var(--link)}
 .yr ul{list-style:none;padding:0}.yr li{margin-bottom:1.1em;max-width:78ch;overflow-wrap:anywhere}
 
 /* collaborate */
 .reach .actions{margin-top:0}
-.reach{background:var(--petal-dark);color:#fff}
-.reach a:not(.btn){color:#fff}.reach .btn{background:#fff;color:var(--petal-dark);border-color:#fff}.reach .btn:hover{background:var(--frost)}
+.reach{background:var(--msu-blue);color:#fff}
+.reach a:not(.btn){color:#fff}.reach .btn{background:var(--msu-gold);color:var(--msu-blue);border-color:var(--msu-gold)}.reach .btn:hover{background:#fada92;border-color:#fada92}
 .reach :focus-visible{outline-color:#fff}
 .reach h2{margin-bottom:.5em}
 address{font-style:normal;margin-bottom:1em}
 
-footer{background:var(--ink);color:#e4e0ec;padding:44px var(--gut)}
+footer{background:var(--ink);color:#e1e6f1;padding:44px var(--gut)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px}
 footer p{margin:0}footer a{color:#fff}
 
@@ -164,7 +164,7 @@ footer p{margin:0}footer a{color:#fff}
   .bar nav{display:none;flex-direction:column;gap:0;flex-basis:100%;padding-bottom:12px}
   .bar nav.open{display:flex}
   .bar nav a{padding:12px 0;border-bottom:1px solid var(--line)}
-  .bar nav a.on{border-color:var(--stigma)}
+  .bar nav a.on{border-color:var(--msu-gold)}
   .hero{display:flex;flex-direction:column;min-height:0}
   .hero-text{padding:44px var(--gut)}
   .hero-photo{margin:0;height:320px}
