@@ -141,6 +141,8 @@ ul{margin:0;padding-left:1.2em}li{margin-bottom:.5em}
 .gal a.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .gal a.wide{grid-column:1/-1;aspect-ratio:21/9}
 .gal a:has(img[style*=contain]){border:1px solid var(--line)}
+.past{margin-top:40px}
+.gal span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;color:#fff;font-weight:600;line-height:1.3;background:linear-gradient(transparent,#101d45e6)}
 .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s}.gal a:hover img{opacity:.88}
 dialog.view{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh;color:#fff}
 dialog.view::backdrop{background:rgba(10,18,42,.93)}
