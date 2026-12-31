@@ -2,6 +2,10 @@
 const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
 
+// The top bar is clear over the page header and turns white after scrolling
+const bar=document.querySelector('.bar'),onScroll=()=>bar.classList.toggle('scrolled',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
 // Photo viewer: every link inside a .gal opens here. Without JavaScript the links open the photo itself.
 if(document.querySelector('.gal')&&window.HTMLDialogElement){
   const box=document.createElement('dialog');box.className='view';box.setAttribute('aria-label','Photo viewer');
